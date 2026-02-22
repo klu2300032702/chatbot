@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate AI Chatbot - Chat Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bot-info">
+                    <h1>Ultimate AI Assistant</h1>
+                    <p class="status">
+                        <span class="status-dot"></span>
+                        Online • ChatGPT-Level Intelligence
+                    </p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="statsButton" title="View Statistics">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button class="btn-icon" id="resetButton" title="Reset Conversation">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Features Banner -->
+        <div class="features-banner">
+            <div class="feature-pill">
+                <i class="fas fa-brain"></i>
+                <span>126,000+ Examples</span>
+            </div>
+            <div class="feature-pill">
+                <i class="fas fa-language"></i>
+                <span>Advanced NLP</span>
+            </div>
+            <div class="feature-pill">
+                <i class="fas fa-calendar-day"></i>
+                <span>Festivals & News</span>
+            </div>
+            <div class="feature-pill">
+                <i class="fas fa-calculator"></i>
+                <span>Advanced Math</span>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Welcome Message -->
+            <div class="message bot-message welcome-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        <h3>👋 Welcome to Ultimate AI Assistant!</h3>
+                        <p>I'm here to help you with:</p>
+                        <ul class="feature-list">
+                            <li>💻 <strong>Programming</strong> - Python, JavaScript, Java, C++</li>
+                            <li>🔬 <strong>Science</strong> - Physics, Chemistry, Biology</li>
+                            <li>🧮 <strong>Mathematics</strong> - All operations including advanced math</li>
+                            <li>🌍 <strong>General Knowledge</strong> - Facts, history, geography</li>
+                            <li>📰 <strong>Current Events</strong> - News guidance & analysis</li>
+                            <li>🎉 <strong>Festivals & Holidays</strong> - 50+ festivals tracked</li>
+                        </ul>
+                        <p class="try-asking">💡 Try asking:</p>
+                        <div class="suggestion-chips">
+                            <span class="chip" onclick="sendSuggestion('is there any festival today')">Any festival today?</span>
+                            <span class="chip" onclick="sendSuggestion('what is python')">What is Python?</span>
+                            <span class="chip" onclick="sendSuggestion('15% of 200')">15% of 200</span>
+                            <span class="chip" onclick="sendSuggestion('which year is this')">Which year is this?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <button class="btn-attach" title="Quick Actions">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Type your message here... (Shift+Enter for new line)"
+                    rows="1"
+                ></textarea>
+                <button class="btn-send" id="sendButton">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-footer">
+                <span class="footer-text">
+                    <i class="fas fa-shield-alt"></i>
+                    Powered by Advanced NLP • High Accuracy
+                </span>
+                <span class="footer-hint">Press Enter to send</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div class="modal" id="statsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-bar"></i> Conversation Statistics</h2>
+                <button class="modal-close" onclick="closeModal('statsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="statsContent">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading statistics...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
